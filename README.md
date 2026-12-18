@@ -1,136 +1,137 @@
 # nodumbmode
 
-скиллы для агентов, собранные из реальных ошибок в проектах.
+agent skills built from real mistakes on real projects.
 
-новый скилл появляется только после конкретного фейла. теоретические best
-practices сюда не добавляются.
+every new skill starts with a specific screwup. no theoretical best practices
+make it in here.
 
 made by [elia hanumatori](https://t.me/hanumatori)
 
-## что внутри
+## what's inside
 
 ### nodumb
 
-[nodumb](./nodumb/SKILL.md) — манифест здравого смысла для агента и набор правил
-против типичных тупняков: сначала понять задачу, проверить масштаб и собрать
-факты — потом писать код.
+[nodumb](./nodumb/SKILL.md) is a common sense manifesto for agents. a few
+rules to keep them from doing dumb stuff. understand the problem, check the
+scale, get the facts. then write code.
 
-использовать перед нетривиальным кодом, массовой правкой и второй попыткой
-отладки. на выходе — коротко: что известно, где риск, что делать дальше и как
-проверить результат.
+use it before writing nontrivial code, making a bulk edit or taking a second
+shot at a bug. you get a short answer covering what we know, where the risk
+is, what to do next and how to tell if it worked.
 
 ### edge-hunt
 
-[edge-hunt](./edge-hunt/SKILL.md) — находит корнеры, которые трудно заметить
-линейным чтением задачи: пересекает состояния, данные, порядок действий, сбои и
-параллельные изменения, затем превращает находки в ожидаемое поведение и
-проверяемые сценарии.
+[edge-hunt](./edge-hunt/SKILL.md) finds the edge cases you miss when you
+read a task straight through. it combines states, data, event order, failures
+and concurrent changes, then turns the findings into expected behavior and
+scenarios you can test.
 
 ### changelog-discipline
 
-[changelog-discipline](./changelog-discipline/SKILL.md) — фиксирует каждое
-законченное изменение кода: механические правки коротко, решения — с причиной,
-прежним состоянием и отвергнутыми вариантами.
+[changelog-discipline](./changelog-discipline/SKILL.md) records every finished
+code change. mechanical edits get a short entry. decisions get the reasoning,
+what came before and which options didn't make the cut.
 
 ### system-feedback
 
-[system-feedback](./system-feedback/SKILL.md) — проверяет, совпадает ли реальное
-состояние системы с тем, что человек понимает из интерфейса. проектирует
-обратную связь только для разумной неопределённости, а не добавляет тост или
-спиннер к каждому действию.
+[system-feedback](./system-feedback/SKILL.md) checks whether what people think
+is happening in the UI matches what's actually happening in the system. it
+designs feedback where someone could reasonably be unsure. you don't need a
+toast or a spinner for every click.
 
 ### ask-nodumb
 
-[ask-nodumb](./ask-nodumb/SKILL.md) — консультант по продуктовым и UX-решениям.
-Помогает уточнить задачу, выявить скрытые предположения и сравнить возможные
-решения с учётом целей и ограничений продукта. Задаёт уточняющие вопросы,
-объясняет преимущества и компромиссы каждого подхода и предлагает
-аргументированную рекомендацию. Окончательное решение остаётся за вами.
+[ask-nodumb](./ask-nodumb/SKILL.md) helps you think through product and UX
+decisions. it asks questions to pin down the problem, surfaces hidden assumptions
+and weighs options against your product goals and constraints. it explains what
+you gain and give up with each approach, then makes a case for one. you decide.
 
-Для полного груминга идеи внутри есть [мето́да](./ask-nodumb/references/05-metoda.md):
-все этапы от наблюдаемого триггера и джобы через отдельную цель продукта или бизнеса до вариантов, гипотезы, условия
-опровержения и дешёвой проверки. Включает карточку, примеры и правила отказа
-от решения, пересборки гипотезы, парковки и закрытия идеи.
+for a full walkthrough of an idea, there's [metoda](./ask-nodumb/references/05-metoda.md).
+it takes you from an observable trigger and a job through a separate product
+or business goal to options, a hypothesis, what would prove it wrong and a cheap
+test. includes a card, examples and rules for dropping a solution, reworking a
+hypothesis, parking an idea or closing it out.
 
 ### nodumb-design
 
-[nodumb-design](./nodumb-design/SKILL.md) — помощник в проектировании экранов
-и пользовательских сценариев. Подключается к текущему вопросу: от выбора
-референсов и иерархии контента до разбора композиции и состояний интерфейса.
-Предлагает аргументы и варианты, оставляя проектные решения за вами.
+[nodumb-design](./nodumb-design/SKILL.md) helps you design screens and user
+flows. it picks up wherever you are, from choosing references and prioritizing
+content to reviewing composition and UI states. it gives you options and the
+reasoning behind them. you make the design calls.
 
 ### nodumb-loop
 
-[nodumb-loop](./nodumb-loop/SKILL.md) — адаптивно маршрутизирует длинную задачу
-между скиллами. выбирает только проверку, способную выполнить следующий шаг,
-сначала получает доступный факт и возвращается не к началу процесса, а к
-затронутому уровню.
+[nodumb-loop](./nodumb-loop/SKILL.md) routes a long task between skills as
+the work changes. it picks only the check that can move the task forward,
+gets the evidence already within reach and goes straight back to the level
+affected by what it found. no restarting the whole process.
 
-использовать, когда задача пересекает несколько уровней решения, меняет режим по
-ходу работы или продолжает движение после неудачной проверки. для локальной
-понятной правки loop не нужен.
+use it when a task spans several levels of decision-making, changes modes along
+the way or keeps going after a failed check. skip the loop for a clear local fix.
 
-## установка
+## install
 
 ```bash
 npx skills@latest add hanumatori/nodumbmode
 ```
 
-нужен `node`. cli спросит, ставить глобально или только в текущий проект, найдёт
-установленных у тебя агентов и предложит выбрать, в какие поставить — claude
-code, codex, cursor, windsurf, continue и ещё десятки поддерживаются одинаково.
+you'll need `node`. the cli asks whether to install globally or just for this
+project, finds the agents you have installed and lets you pick which ones get
+the skills. works the same for claude code, codex, cursor, windsurf, continue
+and dozens more.
 
 <details>
-<summary>поставить без вопросов, в конкретных агентов</summary>
+<summary>install for specific agents without prompts</summary>
 
-если нужен неинтерактивный запуск — в ci или в скрипте — всё надо назвать явно:
+for a noninteractive run in ci or a script, spell everything out:
 
 ```bash
 npx skills@latest add hanumatori/nodumbmode -g -y -a claude-code -a codex --skill '*'
 ```
 
-`-g` глобально (без него скиллы уедут в текущий проект, если запускать из папки
-с репозиторием), `-y` без вопросов, `--skill '*'` все скиллы, `-a` куда ставить.
-имя агента можно подсмотреть в списке, который cli показывает при обычной
-установке.
+`-g` installs globally (skip it inside a repo to install for that project),
+`-y` skips prompts, `--skill '*'` picks every skill and `-a` names a target
+agent. check the list during a regular install for agent names.
 
-`--all` лучше не использовать: он берёт всех известных агентов, включая тех, кто
-не умеет глобальную установку, и валится с ошибкой на каждом таком.
+avoid `--all`. it picks every known agent, including ones that don't support
+global installs, and throws an error for each of those.
 
 </details>
 
 <details>
-<summary>что именно записывается на диск</summary>
+<summary>what actually gets written to disk</summary>
 
-скиллы кладутся один раз в `~/.agents/skills/`, а в каталоги агентов уходят
-симлинки. поэтому обновление доезжает до всех сразу и место не дублируется.
+the skills live in `~/.agents/skills/` with symlinks in each agent's directory.
+one copy on disk, one update for everyone.
 
-если согласиться на установку во всех найденных агентов, cli запишет и в те,
-которыми ты не пользуешься, — он ориентируется на наличие каталога, а не на то,
-запускал ли ты этот инструмент. в списке при установке видно, куда именно пойдёт.
+if you pick every detected agent, even the ones you never use get the skills.
+the cli checks whether a directory exists. it has no idea whether you've ever
+launched the tool. the install list shows exactly where things will go.
 
 </details>
 
-## обновление
+## update
 
 ```bash
 npx skills@latest update nodumb-loop nodumb nodumb-design edge-hunt ask-nodumb changelog-discipline system-feedback
 ```
 
-тянет свежую версию из репы. переустанавливать не нужно — cli помнит источник.
+pulls the latest version from the repo. no reinstall needed. the cli remembers
+the source.
 
-скиллы названы явно, потому что `skills update` без имён обновляет вообще все
-установленные скиллы, включая чужие. если это и нужно — короче:
+we name each skill because plain `skills update` updates every installed skill,
+including other people's. if that's what you want, here's the short version:
 
 ```bash
 npx skills@latest update
 ```
 
 <details>
-<summary>если скиллы не появились у агента</summary>
+<summary>if your agent can't see the skills</summary>
 
-бывает, что cli скопировал файлы в `~/.agents/skills/`, но не связал их с
-конкретным агентом. связать вручную — подставив свой каталог вместо `~/.codex`:
+sometimes the cli copies the files to `~/.agents/skills/` but doesn't link them
+to a particular agent. link them by hand, swapping in your agent's directory
+for `~/.codex`:
 
 ```bash
 for s in nodumb-loop nodumb nodumb-design edge-hunt ask-nodumb changelog-discipline system-feedback; do
@@ -138,8 +139,8 @@ for s in nodumb-loop nodumb nodumb-design edge-hunt ask-nodumb changelog-discipl
 done
 ```
 
-симлинки, а не копии — обновление через `skills update` подхватится само.
+use symlinks so changes from `skills update` show up automatically.
 
 </details>
 
-в `SKILL.md` лежат основные правила, в `references/` — примеры и подробности.
+the core rules live in `SKILL.md`. examples and details live in `references/`.
